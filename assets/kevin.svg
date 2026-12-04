@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<title>Kevin, holding a cursor that's slightly too big</title>
+<path fill="#24302b" opacity=".12" d="M12 57h41v3H12z"/>
+<!-- An original, grid-drawn avatar; appearance is imagined, not a portrait. -->
+<path fill="#242b32" d="M23 9h14v3h5v17h-4v5H22v-5h-4V15h5z"/>
+<path fill="#d9986c" d="M23 18h15v12h-4v4h-8v-4h-4V20h1z"/>
+<path fill="#f0b78b" d="M24 18h12v10H24z"/>
+<path fill="#242b32" d="M23 15h15v6h-3v-3h-8v3h-4zM26 23h2v3h-2zM33 23h2v3h-2z"/>
+<path fill="#a45f4d" d="M29 28h4v2h-4z"/>
+<path fill="#527c62" d="M23 33h14v3h4v13H19V36h4z"/>
+<path fill="#70967a" d="M23 34h4v12h-4z"/>
+<path fill="#d9986c" d="M17 37h4v12h-4zM39 37h4v8h-4z"/>
+<path fill="#384653" d="M22 48h15v9h-6v-6h-3v6h-6z"/>
+<path fill="#242b32" d="M19 55h9v3h-9zM31 55h9v3h-9z"/>
+<!-- Oversized mouse pointer, tucked under one arm. -->
+<path fill="#242b32" d="M43 25h3v3h3v3h3v3h3v3h3v3h-8v3h-3v3h-4z"/>
+<path fill="#fafcf8" d="M46 31h3v3h3v3h-5v3h-1z"/>
+<path fill="#d9986c" d="M39 42h7v4h-7z"/>
+</svg>

@@ -1,20 +1,26 @@
 # kevinarifin.com
 
-A deliberately simple, static HTML site. No build step, no framework.
+One static page. No build, framework, fonts, dependencies, or active JavaScript.
+Preview with `python3 -m http.server 8000`, then open http://localhost:8000.
+GitHub Pages publishes `main`; `pixel-home` is an unpublished proposal. Do not
+merge it until Kevin approves the screenshots.
 
-## Structure
-- `index.html` — home
-- `writing.html` — list of posts
-- `about.html` — about page
-- `posts/` — individual post pages (copy one to add a new post)
-- `styles.css` — shared styles
-- `CNAME` — custom domain for GitHub Pages
-- `.nojekyll` — tells GitHub Pages to serve files as-is (no Jekyll)
+## Art
 
-## Local preview
-Open `index.html` in a browser, or run:
+`assets/kevin.svg` is original pixel art authored directly as SVG on a 64×64 grid:
+a little avatar carrying an oversized pointer. It is an imagined stand-in for
+Kevin, not a photo-based likeness. No generated image or stock asset was used.
+The contact link uses Kevin's existing public X handle.
 
-    python3 -m http.server
+## Analytics (disabled)
 
-## Deploy
-Pushed to `main`; GitHub Pages serves it at https://kevinarifin.com
+GoatCounter was chosen for a small cookieless visits/referrers dashboard and a
+single asynchronous script, with no hosting or DNS migration. See
+https://www.goatcounter.com/ and https://www.goatcounter.com/help/start.
+The integration is an HTML comment, so it sends no requests and collects nothing.
+
+Kevin must create a GoatCounter account/site for kevinarifin.com and provide its
+public `https://CODE.goatcounter.com/count` endpoint (no password or API key).
+After approval, replace MYCODE in index.html and uncomment the script. Verify a
+real pageview in the dashboard after publishing; check referrers over time.
+Ad blockers can undercount visits; this measures traffic, not verified people.
