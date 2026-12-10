@@ -34,7 +34,6 @@
         });
         Render.run(render);
         const runner = Runner.create();
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let running = false;
 
         function walls() {
@@ -94,11 +93,11 @@
           Composite.add(engine.world, mc);
           updateReadout();
         });
-        document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); else if (!reduceMotion) play(); });
+        document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); else play(); });
         if ("IntersectionObserver" in window) {
-          new IntersectionObserver((entries) => { entries[0].isIntersecting && !reduceMotion ? play() : pause(); }).observe(stage);
+          new IntersectionObserver((entries) => { entries[0].isIntersecting ? play() : pause(); }).observe(stage);
         }
-        if (reduceMotion) pause(); else play();
+        play();
         updateReadout();
       </script>
     </main>

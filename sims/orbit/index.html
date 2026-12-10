@@ -57,8 +57,7 @@
         }
         window.addEventListener("resize", resize); resize();
 
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        let spin = !reduceMotion.matches;
+        let spin = true;
         document.getElementById("spin").checked = spin;
         document.getElementById("spin").addEventListener("change", (e) => (spin = e.target.checked));
         document.getElementById("reset").addEventListener("click", () => {

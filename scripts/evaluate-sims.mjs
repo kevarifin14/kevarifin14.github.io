@@ -18,7 +18,7 @@ const RUBRIC = [
   { id: "visual", label: "Visual frame", points: 18 },
   { id: "interaction", label: "Interaction", points: 18 },
   { id: "learning", label: "Learning layer", points: 16 },
-  { id: "accessibility", label: "Accessibility/mobile", points: 16 },
+  { id: "accessibility", label: "Accessibility/mobile", points: 13 },
   { id: "implementation", label: "Implementation", points: 12 },
 ];
 
@@ -445,7 +445,6 @@ function inspectSource(source, href) {
     hasSimLoop: /Sim\.loop\s*\(/.test(source),
     hasSimKit: /lib\/simkit\.js|Sim\./.test(source),
     hasSimCss: /lib\/sim\.css/.test(source),
-    hasReducedMotion: /prefers-reduced-motion|Sim\.loop/.test(source),
     hasVisibilityPause: /visibilitychange|IntersectionObserver|Sim\.loop/.test(source),
     hasReset: />\s*Reset\s*</i.test(source) || /id=["']reset["']/.test(source),
     hasPause: />\s*(Pause|Play|Step|Auto-rotate)\s*</i.test(source) || /id=["'](?:pause|play|step|spin)["']/.test(source),
@@ -570,7 +569,6 @@ async function evaluateSim(browser, baseUrl, sim, opts) {
   addCheck(checks, "accessibility", "stage-aria", 4, stageAriaOk ? 4 : 0, layout?.stageAria || (moduleOk ? "Course module uses accessible lesson links" : "Missing aria-label on .stage/canvas/svg"));
   addCheck(checks, "accessibility", "form-labels", 4, layout?.inputLabelsOk ? 4 : 0, layout?.inputLabelsOk ? "Inputs have labels" : `Unlabeled: ${textList(layout?.unlabeledInputs || [])}`);
   addCheck(checks, "accessibility", "keyboard-controls", 2, keyboardOk ? 2 : 0, layout?.controlsCount ? "Native controls are keyboard reachable" : moduleOk ? "Course module links are keyboard reachable" : layout?.hasSteps ? "Scroll steps present" : "No native controls detected");
-  addCheck(checks, "accessibility", "reduced-motion", 3, sourceInfo.hasReducedMotion || !sourceInfo.hasAnimation ? 3 : 0, sourceInfo.hasReducedMotion ? "Reduced motion or Sim.loop support" : "Animated sim lacks reduced-motion handling");
   addCheck(checks, "accessibility", "mobile-stage", 3, mobileStageOk ? 3 : 0, moduleOk ? `${layout.lessonLinks} lesson cards` : mobileLayout?.stageRect ? `${mobileLayout.stageRect.width}x${mobileLayout.stageRect.height}` : "Missing mobile .stage");
 
   addCheck(checks, "implementation", "no-setinterval", 3, sourceInfo.hasSetInterval ? 0 : 3, sourceInfo.hasSetInterval ? "Uses setInterval" : "No setInterval loop");

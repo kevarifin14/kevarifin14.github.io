@@ -246,15 +246,12 @@
         const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.target.set(0, 0.75, 0);
         function resize() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
         window.addEventListener("resize", resize); resize();
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let last = performance.now();
         renderer.setAnimationLoop((now) => {
           const dt = Math.min(0.05, (now - last) / 1000); last = now;
-          if (!reduce) {
-            spin += dt * 3.2; wRear.rotation.z = -spin; wFront.rotation.z = -spin;
-            if (!fallen) { const stiff = 7 * 7 * 0.6 * 0.7 - 9.8; phiv += (-stiff * Math.sin(phi) - 1.6 * phiv) * dt; phi += phiv * dt; if (Math.abs(phi) > 1.2) { fallen = true; phiv = 0; } }
-            bike.rotation.x = phi;
-          }
+          spin += dt * 3.2; wRear.rotation.z = -spin; wFront.rotation.z = -spin;
+          if (!fallen) { const stiff = 7 * 7 * 0.6 * 0.7 - 9.8; phiv += (-stiff * Math.sin(phi) - 1.6 * phiv) * dt; phi += phiv * dt; if (Math.abs(phi) > 1.2) { fallen = true; phiv = 0; } }
+          bike.rotation.x = phi;
           controls.update(); renderer.render(scene, camera);
         });
       </script>

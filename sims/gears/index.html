@@ -65,9 +65,8 @@
           m.castShadow = true; m.receiveShadow = true; m.userData.rP = rP; return m;
         }
 
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let gearA, gearB, theta = 0;
-        const params = { na: 12, nb: 20, spd: 1, run: !reduce };
+        const params = { na: 12, nb: 20, spd: 1, run: true };
         function rebuild() {
           if (gearA) { scene.remove(gearA); gearA.geometry.dispose(); scene.remove(gearB); gearB.geometry.dispose(); }
           gearA = gearMesh(params.na, 0xe8c547); gearB = gearMesh(params.nb, 0x4fa3ff);
@@ -90,9 +89,9 @@
         toggle.addEventListener("click", function () { setRunning(!params.run); });
         document.getElementById("reset").addEventListener("click", function () {
           document.getElementById("na").value = "12"; document.getElementById("nb").value = "20"; document.getElementById("spd").value = "1";
-          syncNa(); syncNb(); syncSpd(); theta = 0; rebuild(); readout(); setRunning(!reduce);
+          syncNa(); syncNb(); syncSpd(); theta = 0; rebuild(); readout(); setRunning(true);
         });
-        setRunning(!reduce);
+        setRunning(true);
 
         renderer.setAnimationLoop(() => {
           if (params.run) { theta += params.spd * 0.012; gearA.rotation.z = theta; gearB.rotation.z = -theta * params.na / params.nb + Math.PI / params.nb; }

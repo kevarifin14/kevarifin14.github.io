@@ -20,7 +20,7 @@
   const size = { width: 960, height: 640, dpr: 1 };
   const pointer = { active: false, down: false, x: 0, y: 0 };
   const state = {
-    running: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    running: true,
     lastTime: 0,
     seed: 7,
     time: 0,

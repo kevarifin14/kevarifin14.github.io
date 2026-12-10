@@ -41,8 +41,7 @@
   /*
    * Fixed-timestep loop. Calls update(dt) in fixed chunks (stable physics),
    * render() once per frame. Clamps dt after stalls. Pauses automatically
-   * when the tab is hidden or the stage scrolls offscreen. Respects
-   * prefers-reduced-motion by starting paused.
+   * when the tab is hidden or the stage scrolls offscreen.
    *
    * loop({ update, render, fixedDt?, stage?, autoplay? }) -> controller
    * controller: play(), pause(), toggle(), renderOnce(), get running
@@ -52,8 +51,6 @@
     const fixedDt = opts.fixedDt || 1 / 120;
     const stage = opts.stage || null;
     const autoplay = opts.autoplay !== false;
-    const reduce = global.matchMedia &&
-      global.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let raf = null, last = 0, acc = 0;
     let wanted = false, visible = !document.hidden, onscreen = true;
@@ -90,7 +87,7 @@
       }).observe(stage);
     }
 
-    if (autoplay && !reduce) ctl.play(); else ctl.renderOnce();
+    if (autoplay) ctl.play(); else ctl.renderOnce();
     return ctl;
   }
 
